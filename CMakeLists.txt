@@ -6,6 +6,10 @@ cmake_minimum_required(VERSION 3.22)
 
 project(sch-core-python)
 set(PROJECT_VERSION 1.0.7)
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD 11)
+endif()
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(SpaceVecAlg REQUIRED NO_MODULE)
 find_package(sch-core REQUIRED NO_MODULE)
