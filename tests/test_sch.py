@@ -9,6 +9,7 @@ import sch
 
 from math import sqrt
 
+
 class TestDistanceComputation(unittest.TestCase):
     def test(self):
         sphere = sch.Sphere(0.1)

@@ -14,4 +14,3 @@ cdef extern from "sch_wrapper.hpp" namespace "sch":
   S_Object* STPBV(const string&)
   S_Object* Polyhedron(const string&)
   double distance(CD_Pair&, Vector3d& p1, Vector3d& p2)
-
