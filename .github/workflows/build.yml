@@ -4,18 +4,21 @@ on:
   workflow_dispatch: {}
   push:
     branches:
-      - '**'
+      - 'master'
   pull_request:
     branches:
-      - '**'
+      - 'master'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-
   build:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-24.04]
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-26.04]
         build-type: [Debug, RelWithDebInfo]
         exclude:
           # No Debug build in Windows
